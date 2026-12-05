@@ -19,6 +19,15 @@
 python -c "from django.core.management.utils import get_random_secret_key as g; print(g())"
 ```
 
+## Docker Compose (для спільного сервера)
+
+```bash
+cp .env.example .env   # заповнити значення
+docker compose up -d --build
+```
+
+Контейнер слухає `127.0.0.1:8010` (змінюється через `HOST_PORT`). Наявний reverse proxy має проксіювати домен на цей порт і передавати `X-Forwarded-Proto: https`.
+
 ## Docker
 
 ```bash
