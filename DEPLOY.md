@@ -26,7 +26,7 @@ cp .env.example .env   # заповнити значення
 docker compose up -d --build
 ```
 
-Контейнер слухає `127.0.0.1:8010` (змінюється через `HOST_PORT`). Наявний reverse proxy має проксіювати домен на цей порт і передавати `X-Forwarded-Proto: https`.
+Контейнер слухає `127.0.0.1:18427` (змінюється через `HOST_PORT`). Наявний reverse proxy має проксіювати домен на цей порт і передавати `X-Forwarded-Proto: https`.
 
 ## Docker
 
@@ -52,3 +52,11 @@ python manage.py createsuperuser
 ## Обмеження
 
 SQLite і медіафайли на локальному диску підходять лише для одного інстанса. Для масштабування на кілька реплік потрібні PostgreSQL та об'єктне сховище.
+
+## Nginx на сервері (knowstack.space)
+
+1. Перевірити, що порт вільний: `ss -tlnp | grep 18427` (порожньо = вільний). Якщо зайнятий — змінити `HOST_PORT` у `.env` і в nginx-конфігу.
+2. DNS: A-запис `meme.knowstack.space` на IP сервера.
+3. Скопіювати [deploy/nginx-meme.knowstack.space.conf](deploy/nginx-meme.knowstack.space.conf) у `/etc/nginx/sites-available/`, увімкнути, `nginx -t && systemctl reload nginx`.
+4. `certbot --nginx -d meme.knowstack.space` для HTTPS.
+5. `docker compose up -d --build` з гілки `knowstack-prod`.
