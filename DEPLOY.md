@@ -1,4 +1,4 @@
-# Розгортання на Nowstack (гілка `nowstack-prod`)
+# Розгортання на Knowstack (гілка `knowstack-prod`, домен knowstack.space)
 
 ## Змінні середовища
 
@@ -8,8 +8,8 @@
 | --- | --- |
 | `DJANGO_DEBUG` | `0` |
 | `DJANGO_SECRET_KEY` | довгий випадковий рядок |
-| `DJANGO_ALLOWED_HOSTS` | домен(и) через кому |
-| `DJANGO_CSRF_TRUSTED_ORIGINS` | `https://ваш-домен` |
+| `DJANGO_ALLOWED_HOSTS` | `meme.knowstack.space` (кілька - через кому) |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | `https://meme.knowstack.space` |
 | `SQLITE_PATH` | `/data/db.sqlite3` |
 | `MEDIA_ROOT` | `/data/media` |
 
