@@ -1,0 +1,45 @@
+# Розгортання на Nowstack (гілка `nowstack-prod`)
+
+## Змінні середовища
+
+Див. [.env.example](.env.example). Мінімум:
+
+| Змінна | Значення |
+| --- | --- |
+| `DJANGO_DEBUG` | `0` |
+| `DJANGO_SECRET_KEY` | довгий випадковий рядок |
+| `DJANGO_ALLOWED_HOSTS` | домен(и) через кому |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | `https://ваш-домен` |
+| `SQLITE_PATH` | `/data/db.sqlite3` |
+| `MEDIA_ROOT` | `/data/media` |
+
+Згенерувати ключ:
+
+```bash
+python -c "from django.core.management.utils import get_random_secret_key as g; print(g())"
+```
+
+## Docker
+
+```bash
+docker build -t meme-arena .
+docker run -p 8000:8000 --env-file .env -v meme_data:/data meme-arena
+```
+
+При старті контейнера автоматично виконується `migrate`. Статика збирається під час `docker build` і віддається через WhiteNoise.
+
+**Важливо:** змонтуйте постійний том на `/data` — там лежать SQLite-база та завантажені мемі. Без тому дані зникнуть після перезапуску.
+
+## Без Docker (Procfile)
+
+Збірка: `pip install -r requirements.txt`. Старт — команда з [Procfile](Procfile) (gunicorn, порт із `$PORT`).
+
+## Перший адмін
+
+```bash
+python manage.py createsuperuser
+```
+
+## Обмеження
+
+SQLite і медіафайли на локальному диску підходять лише для одного інстанса. Для масштабування на кілька реплік потрібні PostgreSQL та об'єктне сховище.
