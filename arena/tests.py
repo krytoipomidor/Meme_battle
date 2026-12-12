@@ -182,6 +182,22 @@ class ArenaFlowTests(TestCase):
 
         self.assertIn(scheduled, response.context["upcoming_rounds"])
 
+    def test_manually_closed_future_round_is_not_in_upcoming_list(self):
+        start = timezone.now() + timedelta(days=2)
+        scheduled = Round.objects.create(
+            title="Закритий раніше часу",
+            topic="Вже завершений",
+            starts_at=start,
+            ends_at=start + timedelta(hours=2),
+            manually_closed_at=timezone.now(),
+        )
+
+        response = self.client.get("/")
+
+        self.assertNotIn(scheduled, response.context["upcoming_rounds"])
+        self.assertIn(scheduled, response.context["finished_rounds"])
+        self.assertNotIn(scheduled, response.context["active_rounds"])
+
     def test_round_creation_requires_login(self):
         response = self.client.get(reverse("create_round"))
 

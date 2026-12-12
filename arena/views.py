@@ -35,9 +35,18 @@ def home(request):
         request,
         "arena/home.html",
         {
-            "active_rounds": rounds.filter(starts_at__lte=now, ends_at__gt=now),
-            "upcoming_rounds": rounds.filter(starts_at__gt=now).order_by("starts_at"),
-            "finished_rounds": rounds.filter(ends_at__lte=now).order_by("-ends_at")[:3],
+            "active_rounds": rounds.filter(
+                manually_closed_at__isnull=True,
+                starts_at__lte=now,
+                ends_at__gt=now,
+            ),
+            "upcoming_rounds": rounds.filter(
+                manually_closed_at__isnull=True,
+                starts_at__gt=now,
+            ).order_by("starts_at"),
+            "finished_rounds": rounds.filter(
+                Q(manually_closed_at__isnull=False) | Q(ends_at__lte=now)
+            ).order_by("-manually_closed_at", "-ends_at")[:3],
         },
     )
 
