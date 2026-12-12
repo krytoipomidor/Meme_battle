@@ -419,6 +419,112 @@ body::before {
   border-color: rgba(255, 119, 189, 0.55);
 }
 
+.meme-image-button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.meme-image-button img,
+.leader-image[data-meme-lightbox],
+.duel-choice [data-meme-lightbox] img {
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.meme-image-button:hover img {
+  filter: brightness(1.06);
+  transform: scale(1.015);
+}
+
+.meme-lightbox-open {
+  overflow: hidden;
+}
+
+.meme-lightbox {
+  position: fixed;
+  z-index: 120;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 56px 28px 28px;
+  background: rgba(5, 5, 10, 0.92);
+  backdrop-filter: blur(12px);
+}
+
+.meme-lightbox[hidden] {
+  display: none;
+}
+
+.meme-lightbox figure {
+  display: grid;
+  max-width: min(1100px, 94vw);
+  max-height: calc(100vh - 84px);
+  margin: 0;
+  justify-items: center;
+  gap: 12px;
+}
+
+.meme-lightbox figure img {
+  max-width: 100%;
+  max-height: calc(100vh - 130px);
+  width: auto;
+  height: auto;
+  border: 2px solid rgba(255, 255, 255, 0.78);
+  border-radius: 10px;
+  object-fit: contain;
+  background: #11121a;
+  box-shadow: 8px 9px 0 rgba(245, 220, 114, 0.75), 0 24px 80px #000;
+}
+
+.meme-lightbox figcaption {
+  max-width: 850px;
+  text-align: center;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.meme-lightbox-close {
+  position: fixed;
+  z-index: 121;
+  top: 18px;
+  right: 22px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.82);
+  border-radius: 50%;
+  background: #242331;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 28px;
+  box-shadow: 3px 3px 0 var(--meme-yellow);
+}
+
+.duel-image-button {
+  height: 190px;
+  border-radius: 10px;
+}
+
+.duel-image-button img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.leader-image-button {
+  width: 74px;
+  height: 58px;
+  flex: 0 0 74px;
+  border-radius: 8px;
+}
+
 @media (max-width: 620px) {
   .tutorial-dialog {
     min-height: 430px;

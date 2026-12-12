@@ -33,7 +33,7 @@
   {% endif %}
   {% if memes %}
   <div class="meme-grid">{% for meme in memes %}<article class="meme-card">
-    <div class="meme-image-wrap"><img src="{{ meme.image.url }}" alt="Мем: {{ meme.caption }}"><span class="meme-rank">#{{ forloop.counter|stringformat:"02d" }}</span></div>
+    <div class="meme-image-wrap"><button type="button" class="meme-image-button" data-meme-lightbox data-full-image="{{ meme.image.url }}" data-meme-caption="{{ meme.caption|escape }}" aria-label="Відкрити мем у повному розмірі"><img src="{{ meme.image.url }}" alt="Мем: {{ meme.caption }}"></button><span class="meme-rank">#{{ forloop.counter|stringformat:"02d" }}</span></div>
     <div class="meme-card-body"><p class="meme-caption">{{ meme.caption }}</p><div class="meme-byline"><span class="avatar">{{ meme.author.username|slice:":1"|upper }}</span><span>{{ meme.author.username }}</span><span class="meme-vote-count">♥ {{ meme.vote_count }}</span></div>
       {% if user.is_authenticated and can_submit %}
         {% if meme.id in voted_ids %}<button class="button button-voted button-block" disabled>✓ Твій голос зараховано</button>

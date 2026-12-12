@@ -65,6 +65,9 @@ class ArenaFlowTests(TestCase):
         self.assertContains(response, 'id="text-block-size"')
         self.assertContains(response, 'id="text-block-color"')
         self.assertContains(response, "meme-editor.js")
+        self.assertContains(response, 'data-meme-lightbox')
+        self.assertContains(response, 'id="meme-lightbox"')
+        self.assertContains(response, "meme-lightbox.js")
 
     def test_round_status_changes_automatically_at_scheduled_times(self):
         self.assertEqual(Round().status, Round.Status.UPCOMING)
