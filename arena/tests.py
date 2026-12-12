@@ -89,6 +89,48 @@ class ArenaFlowTests(TestCase):
             self.assertEqual(scheduled.status, Round.Status.FINISHED)
             self.assertFalse(scheduled.accepts_entries)
 
+    def test_round_founder_can_close_session_immediately(self):
+        round_obj = Round.objects.create(
+            title="Ручне завершення",
+            topic="Срочна тема",
+            created_by=self.author,
+            starts_at=timezone.now() - timedelta(minutes=5),
+            ends_at=timezone.now() + timedelta(days=2),
+        )
+        self.client.force_login(self.author)
+
+        response = self.client.post(reverse("close_round", args=[round_obj.pk]))
+
+        round_obj.refresh_from_db()
+        self.assertRedirects(response, reverse("results", args=[round_obj.pk]))
+        self.assertEqual(round_obj.status, Round.Status.FINISHED)
+        self.assertIsNotNone(round_obj.manually_closed_at)
+        self.assertFalse(round_obj.accepts_entries)
+
+    def test_other_user_cannot_close_round(self):
+        round_obj = Round.objects.create(
+            title="Чужий раунд",
+            topic="Не чіпати",
+            created_by=self.author,
+            starts_at=timezone.now() - timedelta(minutes=5),
+            ends_at=timezone.now() + timedelta(hours=2),
+        )
+        self.client.force_login(self.voter)
+
+        response = self.client.post(reverse("close_round", args=[round_obj.pk]))
+
+        round_obj.refresh_from_db()
+        self.assertRedirects(response, reverse("round_detail", args=[round_obj.pk]))
+        self.assertEqual(round_obj.status, Round.Status.ACTIVE)
+        self.assertIsNone(round_obj.manually_closed_at)
+
+    def test_home_contains_interactive_tutorial(self):
+        response = self.client.get("/")
+
+        self.assertContains(response, 'id="tutorial-open"')
+        self.assertContains(response, 'id="arena-tutorial"')
+        self.assertContains(response, "tutorial.js")
+
     def test_vote_is_only_accepted_during_the_scheduled_round(self):
         start = timezone.now() + timedelta(minutes=10)
         scheduled = Round.objects.create(

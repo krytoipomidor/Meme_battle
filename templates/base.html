@@ -18,7 +18,7 @@
       <a class="brand" href="{% url 'home' %}"><span class="brand-mark">M</span><span>meme<span class="brand-accent">arena</span></span></a>
       <nav class="main-nav" aria-label="Головна навігація">
         <a href="{% url 'home' %}#rounds">Раунди</a>
-        <a href="{% url 'home' %}#about">Як це працює</a>
+        <button type="button" class="tutorial-trigger" id="tutorial-open">Як це працює <span aria-hidden="true">?</span></button>
       </nav>
       <div class="header-actions">
         {% if user.is_authenticated %}
@@ -34,6 +34,25 @@
       </div>
     </div>
   </header>
+  <div class="tutorial-backdrop" id="arena-tutorial" hidden>
+    <section class="tutorial-dialog" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
+      <button type="button" class="tutorial-close" id="tutorial-close" aria-label="Закрити туторіал">×</button>
+      <div class="tutorial-progress" id="tutorial-progress"><span class="is-active"></span><span></span><span></span><span></span></div>
+      <div class="tutorial-step is-active">
+        <span class="tutorial-icon">＋</span><div class="eyebrow">КРОК 1 · СТВОРИ КІМНАТУ</div><h2 id="tutorial-title">Натисни «Створити раунд»</h2><p>Кнопка є на головній сторінці у секції раундів і в профілі. Вибери тему, час початку, завершення та видимість.</p>
+      </div>
+      <div class="tutorial-step">
+        <span class="tutorial-icon">🖼️</span><div class="eyebrow">КРОК 2 · ДОБАВ МЕМ</div><h2>Відкрий раунд під час сеансу</h2><p>Натисни «Додати свій мем», завантаж картинку, додай до 8 текстових блоків і розмісти текст на Canvas-полі.</p>
+      </div>
+      <div class="tutorial-step">
+        <span class="tutorial-icon">♥</span><div class="eyebrow">КРОК 3 · ОБЕРИ ФАВОРИТА</div><h2>Голосуй до завершення раунда</h2><p>За свій мем голосувати не можна. Також спробуй режим «Мем проти мема» для випадкових дуелей.</p>
+      </div>
+      <div class="tutorial-step">
+        <span class="tutorial-icon">🏆</span><div class="eyebrow">КРОК 4 · ЗАКРИЙ СЕАНС</div><h2>Автор може завершити раунд одразу</h2><p>На сторінці раунда натисни «Завершити раунд зараз». Після підтвердження відкриються результати, а публікації й голоси закриються.</p>
+      </div>
+      <div class="tutorial-actions"><button type="button" class="button button-quiet" id="tutorial-prev" disabled>Назад</button><button type="button" class="button" id="tutorial-next">Далі →</button></div>
+    </section>
+  </div>
   <main>
     {% if messages %}
       <div class="shell message-stack">
@@ -45,5 +64,6 @@
   <footer class="site-footer">
     <div class="shell footer-inner"><a class="brand" href="{% url 'home' %}"><span class="brand-mark">M</span><span>meme<span class="brand-accent">arena</span></span></a><span>Тут перемагає найсмішніший.</span>{% if user.is_authenticated and user.is_active and user.is_staff %}<a href="/admin/">Адмін-панель ↗</a>{% endif %}</div>
   </footer>
+  <script src="{% static 'js/tutorial.js' %}" defer></script>
 </body>
 </html>

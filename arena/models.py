@@ -148,6 +148,9 @@ class Round(models.Model):
     )
     starts_at = models.DateTimeField("початок", default=timezone.now)
     ends_at = models.DateTimeField("завершення")
+    manually_closed_at = models.DateTimeField(
+        "завершено засновником", null=True, blank=True, editable=False
+    )
     created_at = models.DateTimeField("створено", auto_now_add=True)
 
     class Meta:
@@ -163,6 +166,8 @@ class Round(models.Model):
 
     @property
     def status(self):
+        if self.manually_closed_at:
+            return self.Status.FINISHED
         if not self.starts_at or not self.ends_at:
             return self.Status.UPCOMING
         now = timezone.now()
@@ -177,6 +182,8 @@ class Round(models.Model):
 
     @property
     def accepts_entries(self):
+        if self.manually_closed_at:
+            return False
         now = timezone.now()
         return self.starts_at <= now < self.ends_at
 

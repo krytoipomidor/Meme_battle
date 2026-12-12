@@ -289,6 +289,150 @@ body::before {
   background: rgba(8, 8, 14, 0.2);
 }
 
+.tutorial-trigger {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+}
+
+.tutorial-trigger span {
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  margin-left: 4px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+.tutorial-open {
+  overflow: hidden;
+}
+
+.tutorial-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(7, 7, 12, 0.78);
+  backdrop-filter: blur(10px);
+}
+
+.tutorial-backdrop[hidden] {
+  display: none;
+}
+
+.tutorial-dialog {
+  position: relative;
+  width: min(560px, 100%);
+  min-height: 390px;
+  padding: 38px;
+  border: 2px solid rgba(255, 255, 255, 0.82);
+  border-radius: 18px 22px 17px 20px;
+  background:
+    radial-gradient(rgba(216, 205, 255, 0.16) 0.8px, transparent 0.8px),
+    #191a24;
+  background-size: 18px 18px;
+  box-shadow: 8px 9px 0 rgba(245, 220, 114, 0.82), 0 28px 80px #050509;
+}
+
+.tutorial-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 28px;
+}
+
+.tutorial-progress {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 30px;
+}
+
+.tutorial-progress span {
+  width: 34px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.tutorial-progress span.is-active {
+  background: var(--meme-yellow);
+}
+
+.tutorial-step {
+  display: none;
+}
+
+.tutorial-step.is-active {
+  display: block;
+}
+
+.tutorial-icon {
+  display: grid;
+  width: 74px;
+  height: 74px;
+  margin-bottom: 22px;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.82);
+  border-radius: 15px 18px 14px 16px;
+  background: var(--meme-yellow);
+  box-shadow: 5px 6px 0 rgba(255, 119, 189, 0.78);
+  color: #17131e;
+  font-size: 36px;
+  transform: rotate(-3deg);
+}
+
+.tutorial-step h2 {
+  margin: 8px 0 12px;
+  font-size: clamp(24px, 5vw, 36px);
+}
+
+.tutorial-step p {
+  max-width: 470px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.tutorial-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.close-round-form {
+  margin-top: 12px;
+}
+
+.close-round-button {
+  border-color: rgba(255, 119, 189, 0.55);
+}
+
+@media (max-width: 620px) {
+  .tutorial-dialog {
+    min-height: 430px;
+    padding: 30px 22px;
+  }
+
+  .tutorial-actions {
+    position: absolute;
+    right: 22px;
+    bottom: 22px;
+    left: 22px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

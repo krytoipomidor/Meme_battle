@@ -102,6 +102,24 @@ def round_invite(request, access_code):
     return redirect("round_detail", round_id=round_obj.pk)
 
 
+@login_required
+@require_POST
+def close_round(request, round_id):
+    round_obj = get_object_or_404(Round, pk=round_id)
+    is_founder = round_obj.created_by_id == request.user.pk
+    if not is_founder and not (request.user.is_active and request.user.is_staff):
+        messages.error(request, "Лише засновник раунда або адміністратор може завершити сесію.")
+        return redirect("round_detail", round_id=round_obj.pk)
+    if round_obj.status == Round.Status.FINISHED:
+        messages.info(request, "Раунд уже завершено.")
+        return redirect("round_detail", round_id=round_obj.pk)
+
+    round_obj.manually_closed_at = timezone.now()
+    round_obj.save(update_fields=["manually_closed_at"])
+    messages.success(request, "Сесію завершено. Нові меми й голоси тепер недоступні.")
+    return redirect("results", round_id=round_obj.pk)
+
+
 def record_view(request, *, round_obj=None, duel=None):
     if not request.user.is_authenticated:
         return

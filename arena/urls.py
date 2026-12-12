@@ -21,6 +21,7 @@ urlpatterns = [
         name="reject_friend_request",
     ),
     path("round/<int:round_id>/", views.round_detail, name="round_detail"),
+    path("round/<int:round_id>/close/", views.close_round, name="close_round"),
     path("round/<int:round_id>/vote/<int:meme_id>/", views.vote, name="vote"),
     path("round/<int:round_id>/duels/", views.duels, name="duels"),
     path("round/<int:round_id>/duels/create/", views.create_duels, name="create_duels"),
