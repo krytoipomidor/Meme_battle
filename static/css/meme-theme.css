@@ -289,6 +289,13 @@ body::before {
   background: rgba(8, 8, 14, 0.2);
 }
 
+.tutorial-inline-trigger {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
 .tutorial-trigger {
   appearance: none;
   border: 0;

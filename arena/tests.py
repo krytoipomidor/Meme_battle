@@ -162,6 +162,12 @@ class ArenaFlowTests(TestCase):
 
         self.assertEqual(Vote.objects.filter(meme=meme, voter=self.voter).count(), 1)
 
+    def test_home_uses_only_interactive_tutorial(self):
+        response = self.client.get("/")
+
+        self.assertNotContains(response, 'class="how-section"')
+        self.assertContains(response, 'id="tutorial-inline-open"')
+
     def test_home_lists_rounds_by_schedule_not_manual_status(self):
         start = timezone.now() + timedelta(minutes=10)
         scheduled = Round.objects.create(

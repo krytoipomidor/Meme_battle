@@ -2,7 +2,7 @@
   const tutorial = document.getElementById("arena-tutorial");
   if (!tutorial) return;
 
-  const openButton = document.getElementById("tutorial-open");
+  const openButtons = Array.from(document.querySelectorAll("#tutorial-open, #tutorial-inline-open"));
   const closeButton = document.getElementById("tutorial-close");
   const prevButton = document.getElementById("tutorial-prev");
   const nextButton = document.getElementById("tutorial-next");
@@ -28,10 +28,10 @@
   function closeTutorial() {
     tutorial.hidden = true;
     document.body.classList.remove("tutorial-open");
-    openButton?.focus();
+    openButtons[0]?.focus();
   }
 
-  openButton?.addEventListener("click", openTutorial);
+  openButtons.forEach((button) => button.addEventListener("click", openTutorial));
   closeButton?.addEventListener("click", closeTutorial);
   prevButton?.addEventListener("click", () => showStep(currentStep - 1));
   nextButton?.addEventListener("click", () => {
